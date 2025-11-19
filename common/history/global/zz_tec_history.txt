@@ -1,0 +1,169 @@
+﻿# GLOBAL = {
+# 	s:STATE_MICHIGAN = {
+# 		region_state:USA = {
+# 			set_state_owner = c:usfp_GLC
+# 		}
+# 	}
+# 	s:STATE_ILLINOIS = {
+# 		every_scope_state = {
+# 			set_state_owner = c:usfp_GLC
+# 		}
+# 		add_claim = c:USA
+# 		region_state:usfp_GLC = {
+# 			create_pop = {
+# 				culture = algonquian
+# 				size = 10000
+				
+# 			}
+# 			remove_building = building_lead_mine
+# 		}
+# 	}
+# 	s:STATE_INDIANA = {
+# 		every_scope_state = {
+# 			set_state_owner = c:usfp_GLC
+# 		}
+# 		add_claim = c:USA
+# 		region_state:usfp_GLC = {
+# 			set_hub_name = {
+# 				type = city
+# 				name = HUB_NAME_STATE_INDIANA_city_prophetstown
+# 			}
+# 			create_pop = {
+# 				culture = algonquian
+# 				size = 10000
+# 				pop_type = peasants
+# 			}
+# 			create_building = {
+# 				building = building_government_administration
+# 				add_ownership = {
+# 					country={
+# 						country="c:usfp_GLC"
+# 						levels=1
+# 					}
+# 				}
+# 			}
+# 		}
+# 	}
+# 	s:STATE_WISCONSIN = {
+# 		every_scope_state = {
+# 			set_state_owner = c:usfp_GLC
+# 		}
+# 	}
+# 	s:STATE_OHIO = {
+# 		set_owner_of_provinces = {
+# 			country = c:usfp_GLC
+# 			provinces = { xC08BCD xD0C0C0 x8B892B xE39685 x4A3037 xA92D73 x131587 xC31F42 x214D38 x02EC28 }
+# 		}
+# 		add_claim = c:USA
+# 		add_claim = c:usfp_GLC
+# 		region_state:usfp_GLC = {
+# 			remove_building = building_furniture_manufacturies
+# 			remove_building = building_coal_mine
+# 		}
+# 	}
+# 	s:STATE_IOWA = {
+# 		region_state:USA = {
+# 			kill_population_percent_in_state = {
+# 				percent = 1.00
+# 				culture = cu:yankee
+# 			}
+# 			kill_population_percent_in_state = {
+# 				percent = 1.00
+# 				culture = cu:north_german
+# 			}
+# 			set_state_owner = c:usfp_IWY
+# 		}
+# 	}
+# 	s:STATE_MINNESOTA = {
+# 		region_state:CTF = {
+# 			set_state_owner = c:usfp_GLC
+# 		}
+# 		add_claim = c:usfp_GLC
+# 	}
+# 	s:STATE_ONTARIO = {
+# 		region_state:CTF = {
+# 			set_state_owner = c:ONT
+# 		}
+# 	}
+# 	c:usfp_GLC = {
+# 		every_scope_state = {
+# 			usfp_remove_starting_buildings_effect = yes
+# 			set_state_type = incorporated
+# 			create_pop = {
+# 				culture = algonquian
+# 				size = 5000
+# 			}
+# 		}
+# 		every_scope_pop = {
+# 			limit = {
+# 				culture = {
+# 					has_discrimination_trait_group = heritage_group_european
+# 				}
+# 			}
+# 			move_pop = s:STATE_MISSOURI.region_state:USA
+# 		}
+# 		every_scope_pop = {
+# 			limit = {
+# 				culture = cu:afro_american
+# 			}
+# 			move_pop = s:STATE_MISSOURI.region_state:USA
+# 		}
+# 		set_capital = STATE_INDIANA
+# 		create_bidirectional_truce = {
+# 			country = c:USA
+# 			months = 24
+# 		}
+# 		create_military_formation = {
+# 			type = army
+# 			hq_region = sr:region_the_midwest
+# 			combat_unit = {
+# 				type = unit_type:combat_unit_type_line_infantry
+# 				state_region = s:STATE_INDIANA
+# 				count = 2
+# 			}
+# 			combat_unit = { 
+# 				type = unit_type:combat_unit_type_line_infantry
+# 				state_region = s:STATE_MICHIGAN
+# 				count = 1
+# 			}
+# 			save_scope_as = tecumseh_army
+# 		}
+# 	}
+# 	c:USA = {
+# 		change_relations = {
+# 			country = c:GBR
+# 			value = -50
+# 		}
+# 	}
+# 	c:GBR = {
+# 		create_diplomatic_pact = {
+# 			country = c:usfp_GLC
+# 			type = protectorate
+# 		}
+# 		create_diplomatic_pact = {
+# 			country = c:usfp_GLC
+# 			type = military_assistance
+# 		}
+# 	}
+# 	c:IRC = {
+# 		annex = c:CTF
+# 	}
+# 	s:STATE_MISSOURI = {
+# 		region_state:usfp_IWY = {
+# 			set_state_owner = c:USA
+# 		}
+# 	}
+# 	c:USA = {
+# 		create_political_lobby = {  
+# 			type = lobby_anti_country  
+# 			target = c:GBR
+# 			add_interest_group = ig:ig_rural_folk
+# 			add_interest_group = ig:ig_armed_forces
+# 		}
+# 		create_political_lobby = {  
+# 			type = lobby_anti_country  
+# 			target = c:usfp_GLC
+# 			add_interest_group = ig:ig_rural_folk
+# 		}
+# 	}
+# }

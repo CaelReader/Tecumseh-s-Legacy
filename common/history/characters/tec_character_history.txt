@@ -1,0 +1,31 @@
+﻿CHARACTERS = {
+	c:usfp_GLC ?= {
+		create_character = {
+            template = tec_tecumseh_template
+            ruler = yes
+            is_general = yes
+            ig_leader = yes
+        }
+        create_character = {
+            template = tec_tenskwatawa_template
+            heir = yes
+            ig_leader = yes
+        }
+        create_character = {
+            template = tec_wahsikegaboe_template
+            is_general = yes
+            commander_rank = commander_rank_2
+        }
+        create_character = {
+            template = tec_kumskaukau_template
+            ig_leader = yes
+        }
+        create_character = {
+            template = tec_paukeesaa_template
+            ig_leader = yes
+            on_created = {
+                set_variable = memento_mori_immunity
+            }
+        }
+	}
+}

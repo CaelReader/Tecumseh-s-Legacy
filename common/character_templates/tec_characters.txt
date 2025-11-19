@@ -1,0 +1,91 @@
+﻿tec_tecumseh_template = {
+    first_name = Tecumseh
+    last_name = usfp_Blank
+    historical = yes
+    birth_date = 1768.8.5
+    interest_group = ig_armed_forces
+    ruler = yes
+    ideology = ideology_usfp_pan_indianist
+    culture = cu:algonquian
+    religion = rel:animist
+    dna = dna_tecumseh
+    traits = {
+      basic_political_operator
+      experienced_diplomat
+      firebrand
+      brave
+      charismatic
+      special_character_tec_father_of_the_confederacy
+    }
+}
+
+tec_tenskwatawa_template = {
+    first_name = Tenskwatawa
+    last_name = usfp_Blank
+    dna = dna_tenskwatawa
+    historical = yes
+    birth_date = 1775.1.15
+    interest_group = ig_devout
+    ideology = ideology_usfp_pan_indianist
+    culture = cu:algonquian
+    religion = rel:animist
+    traits = {
+      pious
+      inspirational_orator
+      arrogant
+      scarred
+      reserved
+      special_character_tec_prophet
+    }
+}
+
+tec_paukeesaa_template = {
+  first_name = Paukeesaa
+  last_name = usfp_Blank
+  dna = dna_paukeesaa
+  historical = yes
+  birth_date = 1796.8.2
+  interest_group = ig_intelligentsia
+  ideology = ideology_modernizer_leader
+  culture = cu:algonquian
+  religion = rel:animist
+  traits = {
+    reserved
+    tactful
+    basic_political_operator
+    honorable
+  }
+}
+
+tec_wahsikegaboe_template = {
+  first_name = Wahsikegaboe
+  last_name = usfp_Blank
+  historical = yes
+  birth_date = 1775.12.5
+  interest_group = ig_armed_forces
+  ideology = ideology_usfp_pan_indianist
+  culture = cu:algonquian
+  religion = rel:animist
+  traits = {
+    surveyor
+    expert_defensive_strategist
+    persistent
+    pillager
+  }
+}
+
+tec_kumskaukau_template = {
+  first_name = Kumskaukau
+  last_name = usfp_Blank
+  historical = yes
+  birth_date = 1775.1.15
+  interest_group = ig_rural_folk
+  ideology = ideology_usfp_pan_indianist
+  culture = cu:algonquian
+  religion = rel:animist
+  traits = {
+    charismatic
+    basic_diplomat
+    romantic
+  }
+}

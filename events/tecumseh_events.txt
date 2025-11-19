@@ -1,0 +1,178 @@
+﻿namespace = tecumseh
+
+#death of tecumseh
+tecumseh.1 = {
+	type = country_event
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	gui_window = event_window_2char
+	left_icon = scope:devout_ig_leader
+	right_icon = scope:intelligentsia_ig_leader
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	placement = root
+
+	title = tecumseh.1.t
+	desc = tecumseh.1.d
+	flavor = tecumseh.1.f
+
+	duration = 3
+
+	immediate = {
+		ig:ig_devout = {
+			leader = {
+				save_scope_as = devout_ig_leader
+			}
+		}
+		ig:ig_intelligentsia = {
+			leader = {
+				save_scope_as = intelligentsia_ig_leader
+			}
+		}
+		set_variable = tecumseh_death
+		ig:ig_devout = {
+			leader = {
+				set_ideology = ideology:ideology_usfp_pan_indianist
+			}
+		}
+	}
+
+	#Tenskwatawa
+	option = {
+		name = tecumseh.1.a
+		default_option = yes
+		add_journal_entry = {
+			type = usfp_tec_fragile_confederation
+		}
+		scope:devout_ig_leader = {
+			set_character_as_ruler = yes
+		}
+		ig:ig_devout = {
+			add_ruling_interest_group = yes
+			add_modifier = {
+				name = ig_gaining_support
+				years = 10
+			}
+		}
+		if = {
+			limit = { 
+				has_technology_researched = nationalism
+			}
+			add_technology_progress = {
+				technology = pan-nationalism
+				progress = 3500
+			}
+		} else = {
+			add_technology_progress = {
+				technology = nationalism
+				progress = 3500
+			}
+		}
+	}
+	#Paukeesaa
+	option = {
+		name = tecumseh.1.b
+		add_journal_entry = {
+			type = usfp_tec_fragile_confederation
+		}
+		scope:intelligentsia_ig_leader = {
+			set_character_as_ruler = yes
+			add_modifier = tec_tecumsehs_heir_modifier
+		}
+		ig:ig_intelligentsia = {
+			add_ruling_interest_group = yes
+			add_modifier = {
+				name = ig_gaining_support
+				years = 10
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_political_movement = {
+						is_political_movement_type = movement_modernizer
+					}
+				}
+			}
+			create_political_movement = { type = movement_modernizer }
+		}
+	}
+}
+
+#Indian Territory migration
+tecumseh.2 = {
+	type = country_event
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	event_image = {
+		video = "asia_poor_people_moving"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	placement = root
+
+	title = tecumseh.2.t
+	desc = tecumseh.2.d
+	flavor = tecumseh.2.f
+	duration = 3
+	cooldown = {
+		years = 300 #once
+	}
+	trigger = {
+		c:usfp_GLC ?= root
+		exists = c:SEQ
+		c:SEQ.capital = {
+			has_modifier = usfp_trail_of_tears_modifier
+		}
+		NOT = {
+			has_law = law_type:law_closed_borders
+		}
+		NOR = {
+			exists = c:CHE
+			exists = c:CSW
+		}
+	}
+	immediate = {
+		c:SEQ = {
+			save_scope_as = indian_territory_scope
+		}
+		c:USA = {
+			save_scope_as = usa_scope
+		}
+	}
+
+	#welcome
+	option = {
+		name = tecumseh.2.a
+		default_option = yes
+		change_relations = {
+			country = ROOT
+			value = 30
+		}
+		capital = {
+			create_mass_migration = {
+				origin = c:SEQ
+				culture = cu:cherokee
+			}
+			create_mass_migration = {
+				origin = c:SEQ
+				culture = cu:caddoan
+			}
+			create_mass_migration = {
+				origin = c:SEQ
+				culture = cu:muskogean
+			}
+		}
+		s:STATE_NEW_YORK.region_State:USA = {
+			every_scope_pop = {
+				limit = {
+					culture = cu:iroquoian
+				}
+				move_pop = root.capital
+			}
+		}
+	}
+}

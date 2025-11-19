@@ -1,0 +1,197 @@
+﻿on_character_death = {
+	on_actions = {
+		tec_death
+	}
+ }
+
+ tec_death = {
+	effect = {
+		if = {
+			limit = { 
+				is_ruler = yes
+				exists = c:usfp_GLC
+				owner = c:usfp_GLC
+				owner = {
+					country_has_voting_franchise = no
+					NOT = {
+						has_variable = tecumseh_death
+					}
+				}
+			}
+			owner = {
+				trigger_event = {
+					id = tecumseh.1
+					popup = yes
+				}
+			}
+		}
+	}
+ }
+
+ on_monthly_pulse_country = {
+	on_actions = {
+		tec_events
+	}
+ }
+
+ tec_events = {
+	events = {
+		tecumseh.2
+	}
+ }
+
+ on_game_started = {
+	on_actions = {
+		tec_startup_action
+	}
+ }
+
+ tec_startup_action = {
+	effect = {
+		s:STATE_MICHIGAN.region_state:USA = {
+			set_state_owner = c:usfp_GLC
+		}
+		s:STATE_WISCONSIN.region_state:USA = {
+			set_state_owner = c:usfp_GLC
+		}
+		s:STATE_MINNESOTA.region_state:USA  = {
+			set_state_owner = c:usfp_GLC
+		}
+		s:STATE_INDIANA.region_state:USA = {
+			set_state_owner = c:usfp_GLC
+		}
+		s:STATE_ILLINOIS.region_state:USA = {
+			set_state_owner = c:usfp_GLC
+		}
+		s:STATE_IOWA = {
+			region_state:USA = {
+				kill_population_percent_in_state = {
+					percent = 1.00
+					culture = cu:yankee
+				}
+				kill_population_percent_in_state = {
+					percent = 1.00
+					culture = cu:north_german
+				}
+				set_state_owner = c:usfp_IWY
+			}
+		}
+		c:usfp_GLC = {
+			every_scope_state = {
+				set_state_type = incorporated
+				state_region = {
+					add_claim = c:USA
+				}
+				if = {
+					limit = { has_building = building_manor_house }
+					remove_building = building_manor_house
+				}
+			}
+			every_scope_pop = {
+				limit = {
+					culture = {
+						has_discrimination_trait_group = heritage_group_european
+					}
+				}
+				move_pop = s:STATE_MISSOURI.region_state:USA
+			}
+			every_scope_pop = {
+				limit = {
+					culture = cu:afro_american
+				}
+				move_pop = s:STATE_MISSOURI.region_state:USA
+			}
+			set_capital = STATE_INDIANA
+			create_bidirectional_truce = {
+				country = c:USA
+				months = 24
+			}
+		}
+		c:HBC = {
+			annex = c:CTF
+		}
+		c:USA = {
+			create_political_lobby = {  
+				type = lobby_anti_country  
+				target = c:GBR
+				add_interest_group = ig:ig_rural_folk
+				add_interest_group = ig:ig_armed_forces
+			}
+			create_political_lobby = {  
+				type = lobby_anti_country  
+				target = c:usfp_GLC
+				add_interest_group = ig:ig_rural_folk
+			}
+		}
+		c:GBR.power_bloc = {
+            add_leverage = {
+                target = c:usfp_GLC
+                value = 100
+            }
+        }
+		s:STATE_ILLINOIS = {
+			region_state:usfp_GLC = {
+				usfp_remove_starting_buildings_effect = yes
+				remove_building = building_government_administration
+				remove_building = building_lead_mine
+			}
+		}
+		s:STATE_MICHIGAN = {
+			region_state:usfp_GLC = {
+				if = {
+					limit = { has_building = building_sulfur_mine }
+					remove_building = building_sulfur_mine
+				}
+				if = {
+					limit = { has_building = building_livestock_ranch }
+					remove_building = building_livestock_ranch
+				}
+			}
+		}
+	}
+ }
+
+on_capitulation  = {
+	on_actions = {
+		tec_indian_refugees
+	}
+ }
+
+ tec_indian_refugees = {
+	effect = {
+		if = {
+			limit = {
+				is_country_type = decentralized
+				capital.region = sr:region_great_plains
+				exists = c:usfp_GLC
+				c:usfp_GLC = {
+					NOT = {
+						has_law_or_variant = law_type:law_closed_borders
+					}
+				}
+			}
+			save_scope_as = refugee_source
+			random_list = {
+				90 = {
+					every_scope_pop = {
+						move_partial_pop = {
+							state = c:usfp_GLC.capital
+							population_ratio = 0.1
+						}
+					}
+				}
+				10 = {
+					every_scope_pop = {
+						move_partial_pop = {
+							state = c:usfp_GLC.capital
+							population_ratio = 0.2
+						}
+					}
+				}
+			}
+			c:usfp_GLC = {
+				post_notification = tec_refugees
+			}
+		}
+	}
+ }

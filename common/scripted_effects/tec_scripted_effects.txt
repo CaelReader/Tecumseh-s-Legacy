@@ -1,0 +1,41 @@
+﻿tecumseh_igs_effect = {
+	ig:ig_intelligentsia = {
+		remove_ideology = ideology_anti_clerical
+		remove_ideology = ideology_republican
+		add_ideology = ideology_constitutionalist
+		add_ideology = ideology_usfp_accomodationist
+		add_ideology = ideology_modernizer
+		set_interest_group_name = ig_tecumseh_modernizers
+		set_ig_trait = ig_trait:usfp_ig_trait_european_science
+	}
+	ig:ig_petty_bourgeoisie = {
+		remove_ideology = ideology_reactionary
+		add_ideology = ideology_modernizer
+	}
+	ig:ig_devout = {
+		remove_ideology = ideology_patriarchal
+		remove_ideology = ideology_moralist
+		add_ideology = ideology_patriotic
+		add_ideology = ideology_usfp_gender_complementarian
+		add_ideology = ideology_usfp_pan_indianist_group
+		set_interest_group_name = ig_medicine_society
+		set_ig_trait = ig_trait:usfp_ig_trait_spiritual_visions
+		set_ig_trait = ig_trait:usfp_ig_trait_strong_medicine
+	}
+	ig:ig_rural_folk = {
+		remove_ideology = ideology_agrarian
+		remove_ideology = ideology_isolationist
+		add_ideology = ideology_usfp_native_american_agrarian
+		add_ideology = ideology_usfp_tribal_government
+		set_ig_trait = ig_trait:usfp_ig_trait_village_life
+	}
+	ig:ig_armed_forces = {
+		add_ideology = ideology_usfp_pan_indianist_group
+		set_interest_group_name = ig_confederal_army
+		set_ig_trait = ig_trait:usfp_ig_trait_native_defenders
+		set_ig_trait = ig_trait:usfp_ig_trait_feuding_warriors
+	}
+	ig:ig_landowners = {
+		set_interest_group_name = ig_big_men
+	}
+}

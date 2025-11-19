@@ -1,0 +1,7 @@
+﻿usfp_GLC = {
+	color = {68 109 57}
+	country_type = unrecognized
+	tier = kingdom
+	cultures = { algonquian }
+	capital = STATE_INDIANA
+}

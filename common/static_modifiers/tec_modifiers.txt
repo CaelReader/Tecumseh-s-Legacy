@@ -1,0 +1,32 @@
+﻿tec_prophet_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_theocracy_positive.dds
+	character_popularity_add = 30
+	interest_group_pop_attraction_mult = 0.50
+	interest_group_pol_str_mult = 1.00
+}
+
+tec_father_of_confederacy_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 30
+	interest_group_pop_attraction_mult = 0.50
+	interest_group_pol_str_mult = 1.00
+}
+
+tec_ohio_settler_rush_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_colony_growth_speed_mult = 1.00
+	state_animist_standard_of_living_add = -5
+}
+
+tec_tecumsehs_heir_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	character_popularity_add = 20
+}
+
+tec_pan_indian_acceptance_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_acceptance_shared_heritage_trait_group_add = 20
+	country_yankee_cultural_acceptance_add= -20
+	country_dixie_cultural_acceptance_add = -20
+	country_liberty_desire_decrease_mult = -0.50
+}

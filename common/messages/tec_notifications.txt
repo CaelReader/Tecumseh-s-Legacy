@@ -1,0 +1,7 @@
+﻿tec_refugees = {
+	type = country
+	group = "migration_target_created_notification_group"
+	texture = "gfx/interface/icons/notification_icons/pops.dds"
+	notification_type = toast
+	color = good
+}

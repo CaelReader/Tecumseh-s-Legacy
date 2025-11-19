@@ -1,0 +1,118 @@
+﻿usfp_tec_buffer_state = {
+
+	icon = gfx/interface/icons/event_icons/event_military.dds
+
+	group = je_group_historical_content
+
+
+	is_shown_in_lobby = {
+		c:usfp_GLC ?= this
+	}
+	immediate = {
+		c:USA = {
+			save_scope_as = usa_scope
+		}
+		c:GBR = {
+			save_scope_as = britain_scope
+		}
+	}
+
+	invalid = {
+		NOT = {
+			exists = c:USA
+		}
+	}
+
+	fail = {
+		is_subject = no
+	}
+
+	on_fail = {
+		custom_tooltip = {
+			text = usfp_tec_buffer_state_tt
+			if = {
+				limit = { 
+					has_truce_with = c:USA
+				}
+				end_truce = c:USA
+			}
+			c:USA = {
+				set_secret_goal = {
+					country = ROOT
+					secret_goal = conquer
+				}
+				change_relations = {
+					country = ROOT
+					value = -20
+				}
+			}
+		}
+
+	}
+
+	should_be_pinned_by_default = yes
+
+	weight = 10
+}
+
+usfp_tec_fragile_confederation = {
+	icon = gfx/interface/icons/event_icons/waving_flag.dds
+	group = je_group_historical_content
+	is_shown_in_lobby = {
+		c:usfp_GLC ?= this
+	}
+	fail = {
+		OR = {
+			any_civil_war = {
+				civil_war_progress > 0.75
+			}
+			is_subject_of = c:USA
+		}
+	}
+
+	on_fail = {
+		set_country_type = decentralized
+		if = {
+			limit = {
+				c:USA = {
+					has_state_in_state_region = STATE_OHIO
+				}
+			 }
+			 s:STATE_OHIO.region_state:USA = {
+				add_modifier = {
+					name = tec_ohio_settler_rush_modifier
+					years = 10
+				}
+			 }
+		}
+		hidden_effect = {
+			if = {
+				limit = { 
+					has_truce_with = c:USA
+				}
+				end_truce = c:USA
+			}
+		}
+	}
+
+	complete = {
+		NOT = {
+			has_law = law_type:law_chiefdom
+		}
+		NOT = {
+			has_law = law_type:law_elder_council
+		}
+		government_legitimacy >= 40
+	}
+
+	on_complete = {
+		add_loyalists = {
+			value = large_radicals
+		}
+	}
+
+	should_be_pinned_by_default = yes
+
+	weight = 10
+
+}

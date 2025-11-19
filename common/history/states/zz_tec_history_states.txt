@@ -1,0 +1,86 @@
+﻿STATES = {
+	s:STATE_MICHIGAN = {
+		create_state = {
+			country = c:usfp_GLC
+			owned_provinces = { x35EAD6 }
+		}
+		every_scope_state = {
+			limit = { NOT = { owner = c:usfp_GLC }}
+			set_state_owner = c:usfp_GLC
+		}
+		create_state = {
+			country = c:USA
+			owned_provinces = { xF62CC4 }
+		}
+	}
+	s:STATE_WISCONSIN = {
+		every_scope_state = {
+			set_state_owner = c:usfp_GLC
+		}
+		create_state = {
+			country = c:USA
+			owned_provinces = { x52A5FD }
+		}
+	}
+	s:STATE_INDIANA = {
+		create_state = {
+			country = c:usfp_GLC
+			owned_provinces = { x26B0DF  }
+		}
+		every_scope_state = {
+			limit = { NOT = { owner = c:usfp_GLC }}
+			set_state_owner = c:usfp_GLC
+		}
+		region_state:usfp_GLC = {
+			set_hub_name = {
+				type = city
+				name = HUB_NAME_STATE_INDIANA_city_prophetstown
+			}
+		}
+		create_state = {
+			country = c:USA
+			owned_provinces = { x00A080 }
+		}
+	}
+	s:STATE_ILLINOIS = {
+		create_state = {
+			country = c:usfp_GLC
+			owned_provinces = {  x6D1F7A }
+		}
+		every_scope_state = {
+			limit = {
+				NOT = {
+					owner = c:usfp_GLC
+				}
+			}
+			set_state_owner = c:usfp_GLC
+		}
+		create_state = {
+			country = c:USA
+			owned_provinces = { x2B0E33 }
+		}
+	}
+	s:STATE_OHIO = {
+		set_owner_of_provinces = {
+			country = c:usfp_GLC
+			provinces = { xC08BCD xD0C0C0 x8B892B xE39685 x4A3037 xA92D73 x131587 xC31F42 x214D38 x02EC28 }
+		}
+		add_claim = c:usfp_GLC
+	}
+	s:STATE_MINNESOTA = {
+		region_state:CTF = {
+			set_state_owner = c:usfp_GLC
+		}
+		add_claim = c:usfp_GLC
+	}
+	s:STATE_ONTARIO = {
+		region_state:CTF = {
+			set_state_owner = c:ONT
+		}
+	}
+	s:STATE_MISSOURI = {
+		region_state:usfp_IWY = {
+			set_state_owner = c:USA
+		}
+	}
+}

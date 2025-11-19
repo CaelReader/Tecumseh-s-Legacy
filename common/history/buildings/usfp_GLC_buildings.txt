@@ -1,0 +1,18 @@
+﻿BUILDINGS = {
+	s:STATE_INDIANA = {
+		# region_state:usfp_GLC = {
+		# 	create_building={
+		# 		building="building_government_administration"
+		# 		add_ownership={
+		# 			country={
+		# 				country="c:usfp_GLC"
+		# 				levels=1
+		# 			}
+		# 		}
+		# 		reserves=1
+		# 		activate_production_methods={ "pm_simple_organization" "pm_professional_bureaucrats" "pm_religious_bureaucrats" }
+		# 	}
+		# }
+	}
+
+}

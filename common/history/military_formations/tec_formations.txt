@@ -1,0 +1,23 @@
+﻿MILITARY_FORMATIONS = {
+	c:usfp_GLC ?= {
+			create_military_formation = {
+				type = army
+				hq_region = sr:region_the_midwest
+				combat_unit = {
+					type = unit_type:combat_unit_type_line_infantry
+					state_region = s:STATE_INDIANA
+					count = 2
+				}
+				combat_unit = { 
+					type = unit_type:combat_unit_type_line_infantry
+					state_region = s:STATE_MICHIGAN
+					count = 1
+				}
+				save_scope_as = tecumseh_army
+				name = ig_confederal_army
+			}
+			ruler ?= {
+				transfer_to_formation = scope:tecumseh_army
+			}
+	}
+}

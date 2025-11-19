@@ -1,0 +1,42 @@
+﻿tec_join_canada = {
+	is_shown = {
+		c:usfp_GLC ?= this
+		exists = c:CAN
+		is_subject = yes
+		c:CAN = {
+			is_subject = yes
+			overlord = root.overlord
+		}
+		is_adjacent_to_country = c:CAN 
+	}
+
+	possible = {
+		c:CAN = {
+			OR = {
+				has_law = law_type:law_cultural_exclusion
+				has_law = law_type:law_multicultural
+			}
+			is_diplomatic_play_committed_participant = no
+			relations:root >= relations_threshold:cordial
+		}
+		is_diplomatic_play_committed_participant = no
+		liberty_desire < 50
+		government_legitimacy >= 60
+	}
+
+	when_taken = {
+		every_primary_culture = {
+			c:CAN = {
+				add_primary_culture = prev
+			}
+		}
+		c:CAN = {
+			annex_with_incorporation = root
+		}
+		play_as = c:CAN
+	}
+
+	ai_chance = {
+		value = 100
+	}
+}

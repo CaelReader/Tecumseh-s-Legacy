@@ -1,0 +1,16 @@
+﻿l_english:
+
+tecumseh.1.t: "Tecumseh's Legacy"
+tecumseh.1.d: "Tecumseh, the Father of the Confederacy, lies dead. The people have gathered from all corners to mourn his passing, and to decide on the future direction of the confederation. [SCOPE.sCharacter('devout_ig_leader').GetFirstName] seeks to stay the course of the Pan-Indian project, while [SCOPE.sCharacter('intelligentsia_ig_leader').GetFirstName] has made the case for adopting elements of the European way of life."
+tecumseh.1.f: ""The way, the only way to stop this evil, is for the red people to unite in claiming a common and equal right in the land, as it was at first, and should be now -- for it was never divided, but belongs to all. No tribe has the right to sell, even to each other, much less to strangers. Sell a country?! Why not sell the air, the great sea, as well as the earth? Did not the Great Spirit make them all for the use of his children?"" #Tecumseh
+tecumseh.1.a: "We must walk the Prophet's path."
+tecumseh.1.b: "The old ways cannot save us."
+
+tecumseh.2.t: "Refugees from Removal"
+tecumseh.2.d: "The aggressive Removal policies of the [SCOPE.sCountry('usa_scope').GetName] has driven whole nations out of their homelands. Many bands have chosen to flee from American control and join the cause of [ROOT.GetCountry.GetName], including several groups who previously rejected Tecumseh's pleas for unity."
+tecumseh.2.f: ""The white men are not friends to the Indians: at first, they only asked for land sufficient for a wigwam; now, nothing will satisfy them but the whole of our hunting grounds, from the rising to the setting sun."" #Tecumseh
+tecumseh.2.a: "Together we are stronger."
+
+notification_tec_refugees_tooltip: "#header $notification_tec_refugees_name$#!\n$TOOLTIP_DELIMITER$\n$notification_tec_refugees_desc$"
+notification_tec_refugees_name: "Refugees Flee Colonization"
+notification_tec_refugees_desc: "In the wake of their [concept_native_uprising], a large band of refugees has arrived in [GetPlayer.GetCapital.GetName] from [SCOPE.sC('refugee_source').GetName]."

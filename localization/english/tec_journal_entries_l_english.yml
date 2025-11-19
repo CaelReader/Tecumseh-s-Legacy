@@ -1,0 +1,11 @@
+﻿l_english:
+usfp_GLC_FLAVOR_TEXT: "British victory in the War of 1812 created Tecumseh's Confederacy as a buffer state between Canada and the land-hungry United States. With great effort, Tecumseh has been able to hold back the tide of White settlement for the past two decades. Will the Pan-Indian project survive in the face of Manifest Destiny?"
+
+usfp_tec_buffer_state: "The Buffer State"
+usfp_tec_buffer_state_reason: "[SCOPE.sCountry('britain_scope').GetAdjective] victory in the War of 1812 created the Confederacy as a buffer state between Canada and the land-hungry United States. In the decades since, British protection has been the primary force keeping the Americans at bay. If we strike out on our own, we are placing ourselves at the mercy of the [SCOPE.sCountry('usa_scope').GetName]."
+usfp_tec_buffer_state_tt: "Any [concept_truce] we have with the [SCOPE.sCountry('usa_scope').GetName] will be canceled, and they will likely attempt to conquer [ROOT.GetCountry.GetName]"
+usfp_tec_buffer_state_lobby: "The Confederacy exists under British protection. If Tecumseh strikes out on its own, the Americans will surely attack."
+
+usfp_tec_fragile_confederation: "Fragile Confederation"
+usfp_tec_fragile_confederation_reason: "The Confederacy was forged by the singular vision and willpower of Tecumseh. With him dead, the alliance could very well collapse unless formalized into an institutional government."
+usfp_tec_fragile_confederation_lobby: "Without Tecumseh's personal presence to hold it together, the Confederacy may not survive unless reformed into an institutional government."

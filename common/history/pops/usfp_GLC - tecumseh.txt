@@ -1,0 +1,42 @@
+﻿POPS = {
+	s:STATE_INDIANA = {
+		region_state:usfp_GLC = {
+			create_pop = {
+				culture = algonquian
+				size = 10000
+			}
+		}
+	}
+	s:STATE_ILLINOIS = {
+		region_state:usfp_GLC = {
+			create_pop = {
+				culture = algonquian
+				size = 10000
+			}
+		}
+	}
+	c:usfp_GLC = {
+		every_scope_state = {
+				create_pop = {
+					culture = algonquian
+					size = 5000
+				}
+		}
+	}
+	c:usfp_GLC = {
+		every_scope_pop = {
+			limit = {
+				culture = {
+					has_discrimination_trait_group = heritage_group_european
+				}
+			}
+			move_pop = s:STATE_MISSOURI.region_state:USA
+		}
+		every_scope_pop = {
+			limit = {
+				culture = cu:afro_american
+			}
+			move_pop = s:STATE_MISSOURI.region_state:USA
+		}
+	}
+}
