@@ -1,10 +1,10 @@
 {
   "name" : "Tecumseh's Legacy",
 	"id" : "",
-  "version" : "1.10a",
-  "supported_game_version" : "1.10.*",
+  "version" : "1.12",
+  "supported_game_version" : "1.12.*",
   "short_description" : "",
-  "tags" : [],
+  "tags" : ["1.12"],
   "relationships" : [],
   "game_custom_data" : {
     "multiplayer_synchronized" : true
